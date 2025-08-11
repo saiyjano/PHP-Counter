@@ -7,11 +7,21 @@ Ein kleiner Besucher-Counter
 ## Anleitung
 - Datei herunterladen.
 - Auf deinem FTP-Server hochladen
-- require_once 'counter.php'; in deiner index.php ganz oben einbinden.
+- Code in deine Index.php am Start einfügen:
+
+``` 
+<?php
+require_once __DIR__ . 'counter.php'; 
+
+// Besucherzähler aktualisieren und Werte holen
+$visits = updateVisitorCounter(true);
+?>
+```
 
 ## Code für die Statisik
 ```
-<table>
+<?php if ($visits && is_array($visits)) { ?>
+        <table cellpadding="3" cellspacing="4">
             <tr>
                 <th>GESAMTE ZEIT</th>
                 <th>HEUTE</th>
@@ -27,4 +37,7 @@ Ein kleiner Besucher-Counter
                 <td><?= $visits['month_last'] ?></td>
             </tr>
         </table>
+    <?php } else {
+        echo "Zähler nicht verfügbar.";
+    } ?>
 ```
