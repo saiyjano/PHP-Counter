@@ -18,7 +18,7 @@ $visits = updateVisitorCounter(true);
 ?>
 ```
 
-## Code für die Statisik
+## Code für die Statistik
 ```
 <?php if ($visits && is_array($visits)) { ?>
         <table cellpadding="3" cellspacing="4">
